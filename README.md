@@ -1,6 +1,6 @@
 # Is Anyone in the Room? Privacy-Preserving Occupancy Detection from Environmental Sensors
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-GITHUB-USERNAME/smart-building-occupancy-ml/blob/main/smart_building_occupancy.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/y6jwpn6j5d-rgb/smart-building-occupancy-ml/blob/main/smart_building_occupancy.ipynb)
 
 An end-to-end machine learning project that detects whether a room is **occupied (1)** or **empty (0)** from four
 environmental sensors only (temperature, relative humidity, light and CO₂), without cameras. It covers data collection
@@ -8,10 +8,10 @@ from seven public datasets, cleaning, exploratory data analysis, classification 
 interpretation, PCA and K-Means, and **one universal model** that works in buildings it has never seen. A small website
 shows the final model at work.
 
-**Author:** DAVID (add your full name)
-**Supervisor:** (add supervisor)
-**Repository:** github.com/YOUR-GITHUB-USERNAME/smart-building-occupancy-ml
-**Course:** Machine Learning (add course name, university and year)
+**Author:** David Gevorgian , Aram Davtyan
+**Supervisor:** Varazdat Avetisyan , Varuzhan Baghdasaryan
+**Repository:** github.com/y6jwpn6j5d-rgb/smart-building-occupancy-ml
+**Course:** Algorithms and Programming Systems (Machine Learning), French University in Armenia (UFAR), 2026–2027
 
 ---
 
@@ -272,7 +272,7 @@ this repository, so you can run everything with *Runtime → Run all*.
 **On your computer:** requires Python 3.12 or newer. Download the project and open a terminal in its folder:
 
 ```
-git clone https://github.com/YOUR-GITHUB-USERNAME/smart-building-occupancy-ml.git
+git clone https://github.com/y6jwpn6j5d-rgb/smart-building-occupancy-ml.git
 cd smart-building-occupancy-ml
 pip install -r requirements.txt
 jupyter notebook smart_building_occupancy.ipynb
