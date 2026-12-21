@@ -10,7 +10,7 @@ shows the final model at work.
 
 **Author:** David Gevorgian , Aram Davtyan
 **Supervisor:** Varazdat Avetisyan , Varuzhan Baghdasaryan
-**Repository:** github.com/y6jwpn6j5d-rgb/smart-building-occupancy-ml
+**Repository:** [github.com/y6jwpn6j5d-rgb/smart-building-occupancy-ml](https://github.com/y6jwpn6j5d-rgb/smart-building-occupancy-ml)
 **Course:** Algorithms and Programming Systems (Machine Learning), French University in Armenia (UFAR), 2026–2027
 
 ---
