@@ -1,0 +1,7 @@
+dataset,step,problem,treatment,values affected
+Aalborg,3.3.5 types,empty rows at the end of the file (no timestamp),rows removed,72
+Aalborg,3.3.7 invalid values,value outside the valid range,value set to NaN,4
+Aalto,3.3.7 invalid values,value outside the valid range,value set to NaN,1
+Munich,3.3.7 invalid values,value outside the valid range,value set to NaN,1
+Graz,3.3.8 frozen sensor,no sensor changed for 6 hours,"sensor values set to NaN, labels kept",1080
+OU44,3.3.8 frozen sensor,no sensor changed for 6 hours,"sensor values set to NaN, labels kept",180

@@ -1,0 +1,6 @@
+model,fit_time_s_mean,fit_time_s_max,predict_ms_per_1000,scaling required,chosen settings (UCI / ROBOD / Graz)
+Logistic Regression,0.09733503205435616,0.4062192440032959,4.1083938523882395,yes,"{'C': 10, 'class_weight': None} | {'C': 10, 'class_weight': 'balanced'} | {'C': 0.1, 'class_weight': 'balanced'}"
+Decision Tree,0.07758872849600655,0.31322598457336426,1.0660784002706616,no,"{'max_depth': 3, 'min_samples_leaf': 20, 'class_weight': None} | {'max_depth': 12, 'min_samples_leaf': 20, 'class_weight': None} | {'max_depth': 8, 'min_samples_leaf': 100, 'class_weight': 'balanced'}"
+KNN,0.03321378571646554,0.15976500511169434,16.99459477677646,yes,"{'n_neighbors': 5, 'weights': 'uniform'} | {'n_neighbors': 15, 'weights': 'distance'} | {'n_neighbors': 51, 'weights': 'uniform'}"
+Gaussian Naive Bayes,0.007555723190307617,0.029636859893798828,1.0764419786111354,no,{'var_smoothing': 1e-09} | {'var_smoothing': 0.001} | {'var_smoothing': 1e-06}
+MLP,1.6150250434875488,4.9865968227386475,1.8018087634274107,yes,"{'hidden_layer_sizes': (8,), 'alpha': 0.0001} | {'hidden_layer_sizes': (16, 8), 'alpha': 0.01} | {'hidden_layer_sizes': (16, 8), 'alpha': 0.0001}"

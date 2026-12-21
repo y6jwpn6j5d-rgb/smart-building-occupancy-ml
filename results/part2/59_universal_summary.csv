@@ -1,0 +1,11 @@
+version,model,mean_test_F1,worst_building_F1,mean_balanced_accuracy,best params,mean validation F1
+raw readings,Logistic Regression,0.8614687946222279,0.713259307642064,0.9271561874908413,"{'C': 0.01, 'class_weight': 'balanced'}",0.8083843368886179
+raw readings,Decision Tree,0.8156122436771056,0.6674919534538252,0.8760246489315299,"{'max_depth': 5, 'min_samples_leaf': 20, 'class_weight': 'balanced'}",0.7331191457013129
+raw readings,KNN,0.7345037660582384,0.4737305547402407,0.8338480493820614,"{'n_neighbors': 51, 'weights': 'uniform'}",0.7071488781334699
+raw readings,Gaussian Naive Bayes,0.828748656594229,0.6825,0.9036743120689402,{'var_smoothing': 1e-06},0.7636573459450827
+raw readings,MLP,0.7327571735563537,0.4361468465641669,0.8329116472791259,"{'hidden_layer_sizes': (8,), 'alpha': 0.0001}",0.7091333274916602
+per-room normalised,Logistic Regression,0.8578291424174624,0.7100553205336805,0.924718043325423,"{'C': 0.01, 'class_weight': 'balanced'}",0.8102224976385289
+per-room normalised,Decision Tree,0.7063165816300658,0.2112676056338028,0.8382699686155516,"{'max_depth': 12, 'min_samples_leaf': 20, 'class_weight': 'balanced'}",0.738384083830788
+per-room normalised,KNN,0.8430113472286902,0.7580327868852459,0.9031344157918442,"{'n_neighbors': 15, 'weights': 'distance'}",0.776959981410696
+per-room normalised,Gaussian Naive Bayes,0.7847879809699192,0.6670746634026927,0.8768788503838838,{'var_smoothing': 1e-06},0.7014087147167573
+per-room normalised,MLP,0.8740994853628665,0.825542570951586,0.9191505278682758,"{'hidden_layer_sizes': (16, 8), 'alpha': 0.0001}",0.7995966762346844

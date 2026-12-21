@@ -1,0 +1,21 @@
+room,dataset,n empty,n occupied,co2 diff,co2 1st/2nd half,co2 reliable,light diff,light 1st/2nd half,light reliable,temperature diff,temperature 1st/2nd half,temperature reliable,humidity diff,humidity 1st/2nd half,humidity reliable
+UCI-Office,UCI,3160,953,415.6,562.9 / 312.0,yes,452.3,455.5 / 446.7,yes,1.4,1.6 / 1.4,yes,0.7,1.6 / -1.2,no
+ROBOD-Room1,ROBOD,5839,1745,23.1,36.7 / 11.2,yes,26.3,22.7 / 51.7,yes,-0.9,-0.1 / -1.9,yes,-4.1,-5.5 / -1.4,yes
+ROBOD-Room2,ROBOD,5221,2363,21.5,11.3 / 63.5,yes,95.1,75.4 / 111.3,yes,-1.6,-0.9 / -2.1,yes,-12.5,-14.8 / -3.0,yes
+ROBOD-Room3,ROBOD,4259,3325,37.5,27.7 / 43.3,yes,113.4,116.4 / 111.5,yes,-0.8,-1.2 / -1.2,yes,-3.8,-3.9 / -3.3,yes
+ROBOD-Room4,ROBOD,3585,8799,50.5,50.3 / 38.5,yes,170.7,172.9 / 168.1,yes,0.3,0.4 / 0.3,yes,-14.8,-14.3 / -15.3,yes
+ROBOD-Room5,ROBOD,6625,5759,2.7,-7.6 / 11.2,no,560.2,561.8 / 556.3,yes,-0.9,-1.1 / -0.8,yes,-2.7,-1.8 / -3.6,yes
+Aalborg-A,Aalborg,41708,7194,124.5,97.0 / 141.0,yes,270.5,176.2 / 283.0,yes,-0.1,0.6 / -0.3,no,,-,not measured
+Aalborg-B,Aalborg,36034,4858,76.0,74.0 / 77.0,yes,218.7,150.8 / 443.3,yes,-0.1,0.5 / -0.2,no,,-,not measured
+Aalborg-C,Aalborg,55695,3153,81.0,57.0 / 92.0,yes,370.0,179.6 / 389.9,yes,-0.1,-0.3 / 0.9,no,,-,not measured
+Aalborg-D,Aalborg,41920,11649,75.0,59.0 / 95.0,yes,528.9,311.0 / 565.2,yes,0.3,0.0 / 1.4,yes,,-,not measured
+Aalborg-E,Aalborg,43543,5735,95.0,72.0 / 107.0,yes,472.7,289.1 / 490.4,yes,0.1,0.5 / -0.3,no,,-,not measured
+Aalborg-F,Aalborg,45528,4926,98.0,109.0 / 94.0,yes,230.9,70.1 / 297.0,yes,-0.2,-1.7 / 0.9,no,,-,not measured
+Graz-A,Graz,21598,6926,219.0,136.0 / 297.0,yes,423.0,457.0 / 396.0,yes,0.3,0.7 / 0.3,yes,6.0,-1.0 / 3.0,no
+Graz-B,Graz,7664,2128,212.0,189.5 / 203.0,yes,223.0,222.0 / 224.0,yes,0.8,0.8 / 0.9,yes,3.0,2.0 / 3.0,yes
+Aalto-Lab,Aalto,1287,1503,366.0,297.6 / 427.2,yes,,-,not measured,0.1,-0.2 / 0.2,no,0.9,-8.9 / 2.4,no
+OU44-Room1,OU44,6663,6009,67.8,57.7 / 68.9,yes,301.0,321.6 / 272.4,yes,-0.6,-0.5 / -0.7,yes,-1.2,-1.2 / 1.2,no
+OU44-Room2,OU44,4970,7702,40.4,37.4 / 44.0,yes,148.0,156.0 / 126.2,yes,-0.3,-0.4 / -0.2,yes,-2.0,0.0 / 0.8,no
+OU44-Room3,OU44,6471,6201,51.0,35.6 / 68.1,yes,138.2,142.6 / 130.5,yes,0.1,-0.2 / 0.1,no,-2.0,-1.2 / -0.8,yes
+Munich-OfficeA,Munich,15569,7471,223.2,269.1 / 183.6,yes,812.4,831.7 / 555.5,yes,0.9,1.2 / 0.8,yes,1.0,0.4 / -0.7,no
+Munich-OfficeB,Munich,4271,1489,370.6,303.0 / 405.2,yes,390.8,640.2 / 312.1,yes,0.6,0.9 / 0.6,yes,1.8,0.5 / 0.7,yes

@@ -1,0 +1,8 @@
+dataset,model,test F1,test bal. acc.,hour baseline test F1,F1 >= 0.80,bal. acc. >= 0.75,beats hour baseline,strong,sensors measured
+UCI,Decision Tree,0.9931972789115646,0.9944067370537959,0.9282296650717703,True,True,True,True,"temperature, humidity, light_log, co2"
+ROBOD,Decision Tree,0.8960885025681549,0.9257461114416008,0.7220956719817767,True,True,True,True,"temperature, humidity, light_log, co2"
+Aalborg,Decision Tree,0.7723249061681184,0.8949475547084997,0.6093030639784093,False,True,True,False,"temperature, light_log, co2"
+Graz,Decision Tree,0.8746666666666667,0.9553301730388746,0.7459915611814346,True,True,True,True,"temperature, humidity, light_log, co2"
+Aalto,Decision Tree,0.8452088452088452,0.7045848584087844,0.7786259541984732,True,False,True,False,"temperature, humidity, co2"
+OU44,Decision Tree,0.7370676461585552,0.7106512198380515,0.7480149084427159,False,False,False,False,"temperature, humidity, light_log, co2"
+Munich,Decision Tree,0.9251577998196574,0.953169296024584,0.7211786372007366,True,True,True,True,"temperature, humidity, light_log, co2"

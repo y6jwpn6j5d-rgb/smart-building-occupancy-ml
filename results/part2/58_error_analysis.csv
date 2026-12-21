@@ -1,0 +1,8 @@
+dataset,model,errors,false positives,false negatives,slots near a transition (%),errors near a transition (%)
+UCI,Decision Tree,3,1,2,7.0,100.0
+ROBOD,Decision Tree,526,356,170,6.5,29.3
+Aalborg,Decision Tree,3215,2213,1002,12.4,65.9
+Graz,Decision Tree,282,250,32,10.1,63.5
+Aalto,Decision Tree,126,112,14,39.8,69.0
+OU44,Decision Tree,1718,979,739,11.7,19.3
+Munich,Decision Tree,166,97,69,13.9,52.4

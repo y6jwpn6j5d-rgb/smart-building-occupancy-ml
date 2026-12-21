@@ -1,0 +1,259 @@
+{
+  "title": "Smart Building Occupancy Detector: universal model",
+  "created": "2026-12-21 17:57",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "algorithm": "Logistic Regression",
+  "hyperparameters": "{'C': 0.01, 'class_weight': 'balanced'}",
+  "features": [
+    "temperature",
+    "humidity",
+    "light_log",
+    "co2"
+  ],
+  "light_transform": "light_log = log(1 + light in lux)",
+  "threshold": 0.5,
+  "trained on": [
+    "UCI",
+    "ROBOD",
+    "Graz",
+    "Munich"
+  ],
+  "left out (weak)": [
+    "Aalborg",
+    "Aalto",
+    "OU44"
+  ],
+  "rows per dataset": 5000,
+  "leave-one-building-out test F1": {
+    "UCI": 0.98,
+    "ROBOD": 0.9053,
+    "Graz": 0.8473,
+    "Munich": 0.7133
+  },
+  "mean leave-one-building-out test F1": 0.8615,
+  "mean leave-one-building-out balanced accuracy": 0.9272,
+  "own model test F1": {
+    "UCI": 0.9932,
+    "ROBOD": 0.8961,
+    "Graz": 0.8747,
+    "Munich": 0.9252
+  },
+  "hour baseline test F1": {
+    "UCI": 0.9282,
+    "ROBOD": 0.7221,
+    "Graz": 0.746,
+    "Munich": 0.7212
+  },
+  "dataset strength": [
+    {
+      "dataset": "UCI",
+      "test F1": 0.993,
+      "balanced accuracy": 0.994,
+      "hour baseline F1": 0.928,
+      "sensors": "temperature, humidity, light_log, co2",
+      "strong": true
+    },
+    {
+      "dataset": "ROBOD",
+      "test F1": 0.896,
+      "balanced accuracy": 0.926,
+      "hour baseline F1": 0.722,
+      "sensors": "temperature, humidity, light_log, co2",
+      "strong": true
+    },
+    {
+      "dataset": "Aalborg",
+      "test F1": 0.772,
+      "balanced accuracy": 0.895,
+      "hour baseline F1": 0.609,
+      "sensors": "temperature, light_log, co2",
+      "strong": false
+    },
+    {
+      "dataset": "Graz",
+      "test F1": 0.875,
+      "balanced accuracy": 0.955,
+      "hour baseline F1": 0.746,
+      "sensors": "temperature, humidity, light_log, co2",
+      "strong": true
+    },
+    {
+      "dataset": "Aalto",
+      "test F1": 0.845,
+      "balanced accuracy": 0.705,
+      "hour baseline F1": 0.779,
+      "sensors": "temperature, humidity, co2",
+      "strong": false
+    },
+    {
+      "dataset": "OU44",
+      "test F1": 0.737,
+      "balanced accuracy": 0.711,
+      "hour baseline F1": 0.748,
+      "sensors": "temperature, humidity, light_log, co2",
+      "strong": false
+    },
+    {
+      "dataset": "Munich",
+      "test F1": 0.925,
+      "balanced accuracy": 0.953,
+      "hour baseline F1": 0.721,
+      "sensors": "temperature, humidity, light_log, co2",
+      "strong": true
+    }
+  ],
+  "algorithm comparison": [
+    {
+      "model": "Logistic Regression",
+      "mean validation F1": 0.808,
+      "mean test F1 (unseen building)": 0.861
+    },
+    {
+      "model": "Decision Tree",
+      "mean validation F1": 0.733,
+      "mean test F1 (unseen building)": 0.816
+    },
+    {
+      "model": "KNN",
+      "mean validation F1": 0.707,
+      "mean test F1 (unseen building)": 0.735
+    },
+    {
+      "model": "Gaussian Naive Bayes",
+      "mean validation F1": 0.764,
+      "mean test F1 (unseen building)": 0.829
+    },
+    {
+      "model": "MLP",
+      "mean validation F1": 0.709,
+      "mean test F1 (unseen building)": 0.733
+    }
+  ],
+  "examples": [
+    {
+      "dataset": "UCI",
+      "room": "UCI-Office",
+      "time": "17 Feb 2015, 10:25",
+      "temperature": 21.3,
+      "humidity": 31.3,
+      "light": 429.0,
+      "co2": 962.0,
+      "true label": 1
+    },
+    {
+      "dataset": "UCI",
+      "room": "UCI-Office",
+      "time": "17 Feb 2015, 11:45",
+      "temperature": 21.5,
+      "humidity": 32.7,
+      "light": 437.0,
+      "co2": 1098.0,
+      "true label": 1
+    },
+    {
+      "dataset": "UCI",
+      "room": "UCI-Office",
+      "time": "16 Feb 2015, 04:35",
+      "temperature": 20.4,
+      "humidity": 26.0,
+      "light": 0.0,
+      "co2": 797.0,
+      "true label": 0
+    },
+    {
+      "dataset": "ROBOD",
+      "room": "ROBOD-Room3",
+      "time": "22 Dec 2021, 17:15",
+      "temperature": 26.2,
+      "humidity": 59.0,
+      "light": 134.0,
+      "co2": 495.0,
+      "true label": 1
+    },
+    {
+      "dataset": "ROBOD",
+      "room": "ROBOD-Room5",
+      "time": "20 Dec 2021, 12:10",
+      "temperature": 27.5,
+      "humidity": 60.7,
+      "light": 825.0,
+      "co2": 422.0,
+      "true label": 1
+    },
+    {
+      "dataset": "ROBOD",
+      "room": "ROBOD-Room5",
+      "time": "21 Dec 2021, 03:55",
+      "temperature": 28.5,
+      "humidity": 67.5,
+      "light": 0.0,
+      "co2": 414.0,
+      "true label": 0
+    },
+    {
+      "dataset": "Graz",
+      "room": "Graz-A",
+      "time": "19 Dec 2023, 17:40",
+      "temperature": 22.9,
+      "humidity": 25.0,
+      "light": 334.0,
+      "co2": 816.0,
+      "true label": 1
+    },
+    {
+      "dataset": "Graz",
+      "room": "Graz-A",
+      "time": "14 Dec 2023, 16:05",
+      "temperature": 23.2,
+      "humidity": 30.0,
+      "light": 339.0,
+      "co2": 789.0,
+      "true label": 1
+    },
+    {
+      "dataset": "Graz",
+      "room": "Graz-A",
+      "time": "10 Dec 2023, 17:50",
+      "temperature": 22.8,
+      "humidity": 21.0,
+      "light": 0.0,
+      "co2": 524.0,
+      "true label": 0
+    },
+    {
+      "dataset": "Munich",
+      "room": "Munich-OfficeA",
+      "time": "Friday 10:40",
+      "temperature": 27.1,
+      "humidity": 51.4,
+      "light": 874.0,
+      "co2": 445.0,
+      "true label": 1
+    },
+    {
+      "dataset": "Munich",
+      "room": "Munich-OfficeA",
+      "time": "Saturday 10:10",
+      "temperature": 26.0,
+      "humidity": 35.7,
+      "light": 598.0,
+      "co2": 814.0,
+      "true label": 1
+    },
+    {
+      "dataset": "Munich",
+      "room": "Munich-OfficeA",
+      "time": "Monday 22:25",
+      "temperature": 27.4,
+      "humidity": 46.8,
+      "light": 0.0,
+      "co2": 982.0,
+      "true label": 0
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "title": "Smart Building Occupancy Detector",
+  "created": "2026-12-21 17:57",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "light_transform": "light_log = log(1 + light in lux)",
+  "models": {
+    "UCI": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 3, 'min_samples_leaf': 20, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "humidity",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "primary",
+      "rooms": [
+        "UCI-Office"
+      ],
+      "periods per room": {
+        "UCI-Office": "train + validation 2015-02-02 to 2015-02-15 | test 2015-02-16 to 2015-02-18"
+      },
+      "test metrics": {
+        "F1": 0.9932,
+        "balanced accuracy": 0.9944,
+        "recall": 0.991,
+        "precision": 0.9955,
+        "accuracy": 0.9956,
+        "ROC-AUC": 0.9999
+      },
+      "test rows": 689
+    },
+    "ROBOD": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 12, 'min_samples_leaf': 20, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "humidity",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "primary",
+      "rooms": [
+        "ROBOD-Room1",
+        "ROBOD-Room2",
+        "ROBOD-Room3",
+        "ROBOD-Room4",
+        "ROBOD-Room5"
+      ],
+      "periods per room": {
+        "ROBOD-Room1": "train + validation 2021-09-07 to 2021-12-17 | test 2021-12-20 to 2021-12-23",
+        "ROBOD-Room2": "train + validation 2021-09-07 to 2021-12-17 | test 2021-12-20 to 2021-12-23",
+        "ROBOD-Room3": "train + validation 2021-09-07 to 2021-12-17 | test 2021-12-20 to 2021-12-23",
+        "ROBOD-Room4": "train + validation 2021-09-07 to 2021-12-14 | test 2021-12-15 to 2021-12-23",
+        "ROBOD-Room5": "train + validation 2021-09-07 to 2021-12-14 | test 2021-12-15 to 2021-12-23"
+      },
+      "test metrics": {
+        "F1": 0.8961,
+        "balanced accuracy": 0.9257,
+        "recall": 0.9303,
+        "precision": 0.8643,
+        "accuracy": 0.9244,
+        "ROC-AUC": 0.9572
+      },
+      "test rows": 6957
+    },
+    "Aalborg": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 5, 'min_samples_leaf': 20, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "secondary",
+      "rooms": [
+        "Aalborg-A",
+        "Aalborg-B",
+        "Aalborg-C",
+        "Aalborg-D",
+        "Aalborg-E",
+        "Aalborg-F"
+      ],
+      "periods per room": {
+        "Aalborg-A": "train + validation 2023-02-27 to 2023-10-24 | test 2023-10-25 to 2023-11-21",
+        "Aalborg-B": "train + validation 2023-02-27 to 2023-09-20 | test 2023-09-21 to 2023-10-24",
+        "Aalborg-C": "train + validation 2023-02-27 to 2023-11-10 | test 2023-11-11 to 2023-12-13",
+        "Aalborg-D": "train + validation 2023-02-27 to 2023-11-12 | test 2023-11-13 to 2023-12-11",
+        "Aalborg-E": "train + validation 2023-02-27 to 2023-10-13 | test 2023-10-14 to 2023-11-10",
+        "Aalborg-F": "train + validation 2023-02-27 to 2023-10-19 | test 2023-10-20 to 2023-11-16"
+      },
+      "test metrics": {
+        "F1": 0.7723,
+        "balanced accuracy": 0.8949,
+        "recall": 0.8448,
+        "precision": 0.7113,
+        "accuracy": 0.9313,
+        "ROC-AUC": 0.9608
+      },
+      "test rows": 46782
+    },
+    "Graz": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 8, 'min_samples_leaf': 100, 'class_weight': 'balanced'}",
+      "features": [
+        "temperature",
+        "humidity",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "primary",
+      "rooms": [
+        "Graz-A",
+        "Graz-B"
+      ],
+      "periods per room": {
+        "Graz-A": "train + validation 2023-09-12 to 2023-12-04 | test 2023-12-06 to 2023-12-20",
+        "Graz-B": "train + validation 2023-11-16 to 2023-12-15 | test 2023-12-16 to 2023-12-20"
+      },
+      "test metrics": {
+        "F1": 0.8747,
+        "balanced accuracy": 0.9553,
+        "recall": 0.9685,
+        "precision": 0.7974,
+        "accuracy": 0.9472,
+        "ROC-AUC": 0.9743
+      },
+      "test rows": 5338
+    },
+    "Aalto": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 5, 'min_samples_leaf': 100, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "humidity",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "supplementary",
+      "rooms": [
+        "Aalto-Lab"
+      ],
+      "periods per room": {
+        "Aalto-Lab": "train + validation 2024-02-28 to 2025-10-24 | test 2025-10-27 to 2025-11-27"
+      },
+      "test metrics": {
+        "F1": 0.8452,
+        "balanced accuracy": 0.7046,
+        "recall": 0.9609,
+        "precision": 0.7544,
+        "accuracy": 0.7754,
+        "ROC-AUC": 0.849
+      },
+      "test rows": 561
+    },
+    "OU44": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 8, 'min_samples_leaf': 100, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "humidity",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "secondary",
+      "rooms": [
+        "OU44-Room1",
+        "OU44-Room2",
+        "OU44-Room3"
+      ],
+      "periods per room": {
+        "OU44-Room1": "train + validation 2018-03-09 to 2018-12-20 | test 2018-12-24 to 2019-02-22",
+        "OU44-Room2": "train + validation 2018-03-09 to 2018-12-20 | test 2018-12-24 to 2019-02-22",
+        "OU44-Room3": "train + validation 2018-03-09 to 2018-12-20 | test 2018-12-24 to 2019-02-22"
+      },
+      "test metrics": {
+        "F1": 0.7371,
+        "balanced accuracy": 0.7107,
+        "recall": 0.7652,
+        "precision": 0.711,
+        "accuracy": 0.7134,
+        "ROC-AUC": 0.7565
+      },
+      "test rows": 5994
+    },
+    "Munich": {
+      "algorithm": "Decision Tree",
+      "hyperparameters": "{'max_depth': 3, 'min_samples_leaf': 20, 'class_weight': None}",
+      "features": [
+        "temperature",
+        "humidity",
+        "light_log",
+        "co2"
+      ],
+      "threshold": 0.5,
+      "role": "secondary",
+      "rooms": [
+        "Munich-OfficeA",
+        "Munich-OfficeB"
+      ],
+      "periods per room": {
+        "Munich-OfficeA": "train + validation 2000-01-01 to 2000-03-08 | test 2000-03-09 to 2000-03-20",
+        "Munich-OfficeB": "train + validation 2000-01-01 to 2000-01-17 | test 2000-01-18 to 2000-01-20"
+      },
+      "test metrics": {
+        "F1": 0.9252,
+        "balanced accuracy": 0.9532,
+        "recall": 0.937,
+        "precision": 0.9136,
+        "accuracy": 0.961,
+        "ROC-AUC": 0.9822
+      },
+      "test rows": 4260
+    }
+  }
+}

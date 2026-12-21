@@ -1,0 +1,15 @@
+# Files the Docker image does not need (keeps the image small): only webapp/ and models/ are copied
+data/
+figures/
+results/
+*.ipynb
+smart_building_occupancy.py
+README.md
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store

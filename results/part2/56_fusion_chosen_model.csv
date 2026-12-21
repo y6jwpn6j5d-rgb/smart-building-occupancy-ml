@@ -1,0 +1,12 @@
+feature set,UCI,ROBOD,Aalborg,Graz,Aalto,OU44,Munich
+CO2,Decision Tree,MLP,Logistic Regression,Logistic Regression,Decision Tree,KNN,Decision Tree
+Light,Decision Tree,Decision Tree,Decision Tree,Decision Tree,,MLP,Logistic Regression
+Temperature,Logistic Regression,Gaussian Naive Bayes,Decision Tree,Decision Tree,Gaussian Naive Bayes,Gaussian Naive Bayes,Decision Tree
+Humidity,Decision Tree,Logistic Regression,,Decision Tree,Decision Tree,Logistic Regression,Decision Tree
+CO2 change,Decision Tree,Decision Tree,Decision Tree,Decision Tree,Logistic Regression,Logistic Regression,Decision Tree
+CO2 + Light,Decision Tree,Decision Tree,Decision Tree,Decision Tree,,Decision Tree,MLP
+CO2 + Temperature,Logistic Regression,MLP,Decision Tree,KNN,KNN,KNN,Decision Tree
+Light + Temperature,Decision Tree,Decision Tree,Decision Tree,Decision Tree,,Logistic Regression,MLP
+ENV,Decision Tree,Decision Tree,Decision Tree,Decision Tree,Decision Tree,Decision Tree,Decision Tree
+ENV + derived,Decision Tree,MLP,Decision Tree,Decision Tree,Decision Tree,Decision Tree,MLP
+ENV + derived + TIME,Logistic Regression,KNN,Decision Tree,Gaussian Naive Bayes,Decision Tree,Decision Tree,MLP

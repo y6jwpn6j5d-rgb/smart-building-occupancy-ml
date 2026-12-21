@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data the notebook creates by itself (from data/occupancy_data_raw.zip); too large for GitHub
+data/raw/
+data/processed/
+
+# System files
+.DS_Store
+Thumbs.db

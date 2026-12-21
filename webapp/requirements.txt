@@ -1,0 +1,6 @@
+# Only what the website needs (used by the Dockerfile)
+flask>=3.0
+joblib>=1.3
+numpy>=2.0
+pandas>=3.0
+scikit-learn==1.10.0      # same version that saved models/best_occupancy_model.joblib

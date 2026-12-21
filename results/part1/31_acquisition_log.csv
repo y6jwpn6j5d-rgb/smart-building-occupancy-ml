@@ -1,0 +1,15 @@
+dataset,file,source,status
+UCI,occupancy_detection.zip,https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip,already present
+ROBOD,combined_Room1.csv,https://raw.githubusercontent.com/ideas-lab-nus/robod/master/Data/combined_Room1.csv,already present
+ROBOD,combined_Room2.csv,https://raw.githubusercontent.com/ideas-lab-nus/robod/master/Data/combined_Room2.csv,already present
+ROBOD,combined_Room3.csv,https://raw.githubusercontent.com/ideas-lab-nus/robod/master/Data/combined_Room3.csv,already present
+ROBOD,combined_Room4.csv,https://raw.githubusercontent.com/ideas-lab-nus/robod/master/Data/combined_Room4.csv,already present
+ROBOD,combined_Room5.csv,https://raw.githubusercontent.com/ideas-lab-nus/robod/master/Data/combined_Room5.csv,already present
+Aalborg,dataset__2023_02_27__2023_12_31.csv,https://zenodo.org/records/10673763/files/dataset__2023_02_27__2023_12_31.csv?download=1,"already present, size matches API: True"
+Graz,occupancy-detection-dataset.zip,https://zenodo.org/records/11573783/files/occupancy-detection-dataset.zip?download=1,"already present, size matches API: True"
+Aalto,training_data_1.csv,https://zenodo.org/records/18299691/files/training_data_1.csv?download=1,"already present, size matches API: True"
+Aalto,training_data_2.csv,https://zenodo.org/records/18299691/files/training_data_2.csv?download=1,"already present, size matches API: True"
+Aalto,ventilation_test.csv,https://zenodo.org/records/18299691/files/ventilation_test.csv?download=1,"already present, size matches API: True"
+OU44,in-situ/04/Indoor_Measurement.csv,extracted from the Figshare ZIP,present
+OU44,in-situ/04/Occupant_Number_Measurement.csv,extracted from the Figshare ZIP,present
+Munich,mendeley_v7kw9ycccp_v2.zip,https://data.mendeley.com/public-api/zip/v7kw9ycccp/download/2,already present

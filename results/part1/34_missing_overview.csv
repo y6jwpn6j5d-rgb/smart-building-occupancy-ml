@@ -1,0 +1,8 @@
+dataset,grid slots,unrecorded periods (%),recorded slots,missing label (% of recorded)
+UCI,4549,9.6,4113,0.0
+ROBOD,155040,69.3,47520,0.0
+Aalborg,532230,0.1,531585,43.2
+Graz,38340,0.0,38340,0.1
+Aalto,183788,98.5,2790,0.0
+OU44,302403,87.4,38016,0.0
+Munich,28802,0.0,28800,0.0

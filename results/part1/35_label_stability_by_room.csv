@@ -1,0 +1,21 @@
+dataset,room,labelled room-days,consecutive labelled pairs,switches,switches per room-day,episodes,one-slot episodes (%)
+UCI,UCI-Office,17,4110,58,3.4,61,11.5
+ROBOD,ROBOD-Room1,29,7576,117,4.0,125,15.2
+ROBOD,ROBOD-Room2,29,7576,118,4.1,126,9.5
+ROBOD,ROBOD-Room3,29,7576,75,2.6,83,6.0
+ROBOD,ROBOD-Room4,47,12372,115,2.4,127,7.9
+ROBOD,ROBOD-Room5,47,12372,156,3.3,168,9.5
+Aalborg,Aalborg-A,185,48875,1062,5.7,1089,25.0
+Aalborg,Aalborg-B,160,40863,1223,7.6,1252,28.7
+Aalborg,Aalborg-C,218,58824,976,4.5,1000,28.1
+Aalborg,Aalborg-D,196,53550,2277,11.6,2296,29.9
+Aalborg,Aalborg-E,185,49252,1400,7.6,1426,24.3
+Aalborg,Aalborg-F,190,50429,1597,8.4,1622,36.9
+Graz,Graz-A,100,28522,565,5.6,567,21.7
+Graz,Graz-B,35,9791,264,7.5,265,26.0
+Aalto,Aalto-Lab,51,2727,245,4.8,308,13.3
+OU44,OU44-Room1,79,12637,293,3.7,328,12.5
+OU44,OU44-Room2,79,12637,245,3.1,280,9.6
+OU44,OU44-Room3,79,12637,216,2.7,251,8.8
+Munich,Munich-OfficeA,81,23039,396,4.9,397,16.6
+Munich,Munich-OfficeB,21,5759,130,6.2,131,3.8

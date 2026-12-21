@@ -1,0 +1,14 @@
+check,passed
+time column is a datetime,True
+features and target are numeric,True
+7 datasets and 20 rooms present,True
+no duplicate room + time_key,True
+sensor values inside the valid ranges,True
+labels are only 0 or 1,True
+no label was filled,True
+ROBOD: aggregation kept every label unchanged,True
+Aalborg: aggregation kept every label unchanged,True
+Graz: aggregation kept every label unchanged,True
+"not-measured sensors stay empty (Aalborg humidity, Aalto light)",True
+features use only past data (all 20 rooms),True
+no excluded column is in the feature list,True

@@ -1,0 +1,8 @@
+dataset,temperature,humidity,light,co2
+UCI,0.0,0.0,0.0,0.0
+ROBOD,0.0,0.18,0.18,0.18
+Aalborg,0.09,,0.08,0.21
+Graz,2.82,2.82,2.82,2.82
+Aalto,0.0,0.0,,0.0
+OU44,0.09,0.09,0.09,0.09
+Munich,0.0,0.0,0.0,0.0

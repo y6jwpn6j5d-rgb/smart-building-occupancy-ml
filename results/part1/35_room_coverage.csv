@@ -1,0 +1,21 @@
+dataset,room,recorded slots,labelled slots,missing labels (%),empty,occupied,occupied (%),sensors measured,included in EDA
+UCI,UCI-Office,4113,4113,0.0,3160,953,23.2,"temperature, humidity, light, co2",yes
+ROBOD,ROBOD-Room1,7584,7584,0.0,5839,1745,23.0,"temperature, humidity, light, co2",yes
+ROBOD,ROBOD-Room2,7584,7584,0.0,5221,2363,31.2,"temperature, humidity, light, co2",yes
+ROBOD,ROBOD-Room3,7584,7584,0.0,4259,3325,43.8,"temperature, humidity, light, co2",yes
+ROBOD,ROBOD-Room4,12384,12384,0.0,3585,8799,71.1,"temperature, humidity, light, co2",yes
+ROBOD,ROBOD-Room5,12384,12384,0.0,6625,5759,46.5,"temperature, humidity, light, co2",yes
+Aalborg,Aalborg-A,88695,48902,44.9,41708,7194,14.7,"temperature, light, co2",yes
+Aalborg,Aalborg-B,88693,40892,53.9,36034,4858,11.9,"temperature, light, co2",yes
+Aalborg,Aalborg-C,88695,58848,33.7,55695,3153,5.4,"temperature, light, co2",yes
+Aalborg,Aalborg-D,88112,53569,39.2,41920,11649,21.7,"temperature, light, co2",yes
+Aalborg,Aalborg-E,88695,49278,44.4,43543,5735,11.6,"temperature, light, co2",yes
+Aalborg,Aalborg-F,88695,50454,43.1,45528,4926,9.8,"temperature, light, co2",yes
+Graz,Graz-A,28548,28524,0.1,21598,6926,24.3,"temperature, humidity, light, co2",yes
+Graz,Graz-B,9792,9792,0.0,7664,2128,21.7,"temperature, humidity, light, co2",yes
+Aalto,Aalto-Lab,2790,2790,0.0,1287,1503,53.9,"temperature, humidity, co2",yes
+OU44,OU44-Room1,12672,12672,0.0,6663,6009,47.4,"temperature, humidity, light, co2",yes
+OU44,OU44-Room2,12672,12672,0.0,4970,7702,60.8,"temperature, humidity, light, co2",yes
+OU44,OU44-Room3,12672,12672,0.0,6471,6201,48.9,"temperature, humidity, light, co2",yes
+Munich,Munich-OfficeA,23040,23040,0.0,15569,7471,32.4,"temperature, humidity, light, co2",yes
+Munich,Munich-OfficeB,5760,5760,0.0,4271,1489,25.9,"temperature, humidity, light, co2",yes

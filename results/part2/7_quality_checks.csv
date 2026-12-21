@@ -1,0 +1,14 @@
+check,passed
+"7 datasets and 20 rooms in train, validation and test",True
+split is chronological in every room (train < validation < test),True
+"no label was filled or invented (same labelled rows as Part I, minus incomplete rows)",True
+"target, identifiers and excluded proxies are never inputs",True
+co2_change_15min uses only past values,True
+every model has its scaler inside the pipeline (fitted on training rows only),True
+all feature-set comparisons of a dataset use the same test rows,True
+ROBOD rebuild with +8 h is identical to Part I,True
+saved model file loads and reproduces the fitted models,True
+"demo function gives the same class as the saved pipeline (2,100 test slots)",True
+universal model: only strong datasets in its training data (5.9.1 rule),True
+universal model: held-out building never in its own training data (leave-one-building-out),True
+universal model: saved file and demo function give the same class as the fitted model,True

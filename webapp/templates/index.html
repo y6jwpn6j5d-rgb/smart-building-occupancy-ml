@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Occupancy Detector · one model for any room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ============================================================ navigation -->
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-dot"></span>OCCUPANCY<span class="brand-thin">/one model</span></a>
+  <nav>
+    <a href="#detector">Detector</a>
+    <a href="#moments">Real moments</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#how">How it was built</a>
+  </nav>
+</header>
+
+<!-- ============================================================ hero -->
+<section class="hero" id="top">
+  <h1>Is anyone in the room?<br><span class="accent">Four sensors answer.</span> No camera.</h1>
+  <p class="lead">One model reads temperature, humidity, light and CO₂, and decides <b>occupied</b> or <b>empty</b>
+    for any room. It was tested on buildings it had never seen.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-value">7</span><span class="stat-label">public datasets studied</span></div>
+    <div class="stat"><span class="stat-value">{{ info.trained_on|length }}</span><span class="stat-label">strong buildings in the model</span></div>
+    <div class="stat"><span class="stat-value">{{ "%.2f"|format(info.mean_f1) }}</span><span class="stat-label">F1 on never-seen buildings</span></div>
+    <div class="stat"><span class="stat-value">0</span><span class="stat-label">cameras used as input</span></div>
+  </div>
+  <a class="cta" href="#detector">Try the model ↓</a>
+</section>
+
+<!-- ============================================================ live detector -->
+<section class="section" id="detector">
+  <div class="section-head">
+    <p class="eyebrow">01 · Live detector</p>
+    <h2>Move a sensor. The saved model answers instantly.</h2>
+    <p class="muted">Every answer comes from <code>models/universal_occupancy_model.joblib</code>, the file saved by the notebook (6.5).
+      Nothing on this page is hard-coded.</p>
+  </div>
+
+  <div class="detector">
+    <!-- the four readings -->
+    <form class="panel controls" id="controls" autocomplete="off">
+      <div class="control" data-name="temperature">
+        <div class="control-top"><label for="temperature-range">Temperature</label>
+          <span><input type="number" step="0.1" id="temperature" value="22.5"> °C</span></div>
+        <input type="range" id="temperature-range" min="10" max="35" step="0.1" value="22.5">
+        <p class="hint">Heating and climate decide most of it; people add a little.</p>
+      </div>
+      <div class="control" data-name="humidity">
+        <div class="control-top"><label for="humidity-range">Humidity</label>
+          <span><input type="number" step="0.1" id="humidity" value="35"> %</span></div>
+        <input type="range" id="humidity-range" min="10" max="90" step="0.1" value="35">
+        <p class="hint">People breathe out water vapour.</p>
+      </div>
+      <div class="control" data-name="light">
+        <div class="control-top"><label for="light-range">Light</label>
+          <span><input type="number" step="1" id="light" value="400"> lux</span></div>
+        <input type="range" id="light-range" min="0" max="1500" step="1" value="400">
+        <p class="hint">Lights go on when people are there. The strongest signal.</p>
+      </div>
+      <div class="control" data-name="co2">
+        <div class="control-top"><label for="co2-range">CO₂</label>
+          <span><input type="number" step="1" id="co2" value="650"> ppm</span></div>
+        <input type="range" id="co2-range" min="350" max="2500" step="1" value="650">
+        <p class="hint">Outdoor air is about 420 ppm; breathing raises it.</p>
+      </div>
+      <div class="presets">
+        <button type="button" class="chip" data-preset="22.5,35,450,780">Busy office</button>
+        <button type="button" class="chip" data-preset="20.5,30,0,430">Night, empty</button>
+        <button type="button" class="chip" data-preset="23,40,120,560">Dim, unsure</button>
+      </div>
+    </form>
+
+    <!-- the answer -->
+    <div class="panel result" id="result">
+      <svg class="room" viewBox="0 0 320 190" aria-label="Room drawing that follows the readings">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="0%" r="90%">
+            <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="10" y="10" width="300" height="170" rx="10" class="room-wall"/>
+        <rect x="200" y="34" width="80" height="60" rx="4" class="room-window"/>
+        <line x1="240" y1="34" x2="240" y2="94" class="room-frame"/>
+        <rect id="room-light" x="10" y="10" width="300" height="170" rx="10" fill="url(#glow)" opacity="0.6"/>
+        <line x1="120" y1="10" x2="120" y2="30" class="room-frame"/>
+        <path d="M104 30 h32 l-6 10 h-20 z" class="room-lamp"/>
+        <g id="room-co2"></g>
+        <g id="room-person" opacity="0.8">
+          <circle cx="120" cy="104" r="11" class="person"/>
+          <path d="M104 150 q16 -38 32 0 z" class="person"/>
+        </g>
+        <rect x="70" y="140" width="110" height="8" rx="3" class="room-desk"/>
+        <rect x="80" y="148" width="6" height="30" class="room-desk"/>
+        <rect x="164" y="148" width="6" height="30" class="room-desk"/>
+        <rect x="10" y="176" width="300" height="4" class="room-floor"/>
+      </svg>
+
+      <div class="verdict-row">
+        <svg class="gauge" viewBox="0 0 200 118" aria-label="Probability of occupied">
+          <path d="M20 100 A80 80 0 0 1 180 100" class="gauge-track"/>
+          <path id="gauge-fill" d="M20 100 A80 80 0 0 1 180 100" class="gauge-fill" pathLength="100" stroke-dasharray="0 100"/>
+          <line x1="100" y1="14" x2="100" y2="28" class="gauge-threshold"/>
+          <text x="100" y="10" class="gauge-small" text-anchor="middle">50%</text>
+          <text id="gauge-number" x="100" y="92" text-anchor="middle" class="gauge-number">–</text>
+          <text x="100" y="112" text-anchor="middle" class="gauge-small">probability occupied</text>
+        </svg>
+        <div class="verdict">
+          <p class="muted small">The model says</p>
+          <p id="verdict" class="verdict-text">…</p>
+          <p id="verdict-sub" class="muted small"></p>
+        </div>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </div>
+  </div>
+
+  <!-- why -->
+  <div class="panel why" id="why">
+    <div class="why-head">
+      <h3>Why? How each reading pushes the decision</h3>
+      <div class="legend"><span class="key key-empty"></span>towards empty <span class="key key-occ"></span>towards occupied</div>
+    </div>
+    <div id="why-bars" class="why-bars"></div>
+    <p id="why-sentence" class="why-sentence"></p>
+    <details class="math">
+      <summary>Show the calculation</summary>
+      <p>Logistic Regression adds up one push per sensor:</p>
+      <p class="formula">push = coefficient × (value − training mean) / training std</p>
+      <p class="formula">score = intercept + sum of pushes = <b id="math-score">–</b></p>
+      <p class="formula">P(occupied) = 1 / (1 + e<sup>−score</sup>) = <b id="math-prob">–</b></p>
+      <table class="math-table" id="math-table"></table>
+      <p class="muted small">Light enters as log(1 + lux), as in the notebook. "Occupied" if P &gt; {{ info.threshold }}.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ real moments -->
+<section class="section" id="moments">
+  <div class="section-head">
+    <p class="eyebrow">02 · Real moments</p>
+    <h2>Real readings from test days the model never trained on.</h2>
+    <p class="muted">Each card is a 5-minute slot from a building's held-out test days, with the true label recorded by the dataset authors.
+      Ask the model, then compare.</p>
+  </div>
+  <div class="moments-bar">
+    <button type="button" class="cta small" id="reveal-all">Ask the model about all {{ examples|length }}</button>
+    <p id="scoreboard" class="scoreboard" hidden>Model correct on <b>{{ correct }}</b> of {{ examples|length }} moments</p>
+  </div>
+  <div class="cards">
+    {% for example in examples %}
+    <article class="card" id="card-{{ example.number }}">
+      <div class="card-top">
+        <span class="tag">{{ example.dataset }}</span>
+        <span class="muted small">{{ example.room }}</span>
+      </div>
+      <p class="card-time">{{ example.time }}</p>
+      <dl class="readings">
+        <div><dt>Temp.</dt><dd>{{ example.temperature }} °C</dd></div>
+        <div><dt>Humidity</dt><dd>{{ example.humidity }} %</dd></div>
+        <div><dt>Light</dt><dd>{{ example.light|int }} lux</dd></div>
+        <div><dt>CO₂</dt><dd>{{ example.co2|int }} ppm</dd></div>
+      </dl>
+      <div class="card-answer" hidden>
+        <p>Truth: <b>{{ "Occupied" if example["true label"] == 1 else "Empty" }}</b></p>
+        <p>Model: <b>{{ "Occupied" if example.predicted == 1 else "Empty" }}</b> ({{ example.probability }} %)</p>
+        <p class="mark {{ 'ok' if example.correct else 'miss' }}">{{ "✓ correct" if example.correct else "✗ wrong" }}</p>
+      </div>
+      <button type="button" class="ask" data-example="{{ example.temperature }},{{ example.humidity }},{{ example.light }},{{ example.co2 }}"
+              data-card="card-{{ example.number }}">Ask the model</button>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============================================================ evidence -->
+<section class="section" id="evidence">
+  <div class="section-head">
+    <p class="eyebrow">03 · Evidence</p>
+    <h2>Tested on buildings it had never seen.</h2>
+    <p class="muted">Leave-one-building-out: train on three buildings, test on the fourth, repeat four times.
+      The blue bar is each building's own model, which had seen earlier days of the same rooms.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Test F1 per building</h3>
+      <div class="legend"><span class="key key-own"></span>own model
+        <span class="key key-uni"></span>one model (never seen)
+        <span class="key key-base"></span>hour-of-day guess</div>
+      <div class="chart">
+        {% for building in buildings %}
+        <div class="chart-group">
+          <div class="chart-label">{{ building.name }}</div>
+          <div class="chart-bars">
+            {% if building.own is not none %}
+            <div class="hbar" data-tip="{{ building.name }} · own model · F1 {{ '%.3f'|format(building.own) }}">
+              <span class="fill fill-own" style="width: {{ building.own * 100 }}%"></span><span class="hbar-value">{{ '%.2f'|format(building.own) }}</span></div>
+            {% endif %}
+            <div class="hbar" data-tip="{{ building.name }} · one model, never seen · F1 {{ '%.3f'|format(building.universal) }}">
+              <span class="fill fill-uni" style="width: {{ building.universal * 100 }}%"></span><span class="hbar-value strong">{{ '%.2f'|format(building.universal) }}</span></div>
+            {% if building.baseline is not none %}
+            <div class="hbar" data-tip="{{ building.name }} · hour-of-day guess · F1 {{ '%.3f'|format(building.baseline) }}">
+              <span class="fill fill-base" style="width: {{ building.baseline * 100 }}%"></span><span class="hbar-value">{{ '%.2f'|format(building.baseline) }}</span></div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="muted small">Mean F1 of the one model on never-seen buildings: <b>{{ "%.2f"|format(info.mean_f1) }}</b>
+        (balanced accuracy {{ "%.2f"|format(info.mean_balanced_accuracy) }}).</p>
+    </div>
+
+    <div class="panel">
+      <h3>Five course algorithms, same test</h3>
+      <p class="muted small">Mean F1 on the never-seen building. Chosen on validation days only (rule of 5.7).</p>
+      <div class="chart">
+        {% for algorithm in algorithms %}
+        <div class="chart-group single">
+          <div class="chart-label">{{ algorithm.model }}</div>
+          <div class="chart-bars">
+            <div class="hbar" data-tip="{{ algorithm.model }} · validation F1 {{ '%.3f'|format(algorithm['mean validation F1']) }} · test F1 {{ '%.3f'|format(algorithm['mean test F1 (unseen building)']) }}">
+              <span class="fill {{ 'fill-uni' if algorithm.model == info.algorithm else 'fill-muted' }}"
+                    style="width: {{ algorithm['mean test F1 (unseen building)'] * 100 }}%"></span>
+              <span class="hbar-value {{ 'strong' if algorithm.model == info.algorithm else '' }}">{{ '%.2f'|format(algorithm['mean test F1 (unseen building)']) }}</span></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="muted small">Selected: <b>{{ info.algorithm }}</b> ({{ info.hyperparameters }}). A smooth, strongly regularised
+        boundary transfers best to a new building; trees and KNN learn building-specific thresholds.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Only strong datasets teach the model</h3>
+    <p class="muted small">Rule: own model test F1 ≥ 0.80, balanced accuracy ≥ 0.75, and better than the hour-of-day guess.
+      Weak datasets would teach wrong answers, so they stay out of the one model (their own results in the notebook are unchanged).
+      The white line in each bar marks F1 = 0.80.</p>
+    {% macro check(passed) %}<span class="{{ 'pass' if passed else 'fail' }}">{{ '✓ yes' if passed else '✗ no' }}</span>{% endmacro %}
+    <table class="rule-table">
+      <thead><tr><th>Dataset</th><th>Test F1</th><th></th><th>F1 ≥ 0.80</th><th>Bal. acc. ≥ 0.75</th><th>Beats hour guess</th><th>Decision</th></tr></thead>
+      <tbody>
+        {% for row in strength %}
+        <tr class="{{ 'kept' if row.strong else 'dropped' }}">
+          <td><b>{{ row.dataset }}</b></td>
+          <td class="num">{{ '%.3f'|format(row['test F1']) }}</td>
+          <td class="bar-cell"><span class="mini-bar"><span class="mini-fill" style="width: {{ row['test F1'] * 100 }}%"></span><span class="mini-line"></span></span></td>
+          <td>{{ check(row['test F1'] >= 0.80) }}</td>
+          <td>{{ check(row['balanced accuracy'] >= 0.75) }} <span class="muted">{{ '%.2f'|format(row['balanced accuracy']) }}</span></td>
+          <td>{{ check(row['test F1'] > row['hour baseline F1']) }} <span class="muted">{{ '%.2f'|format(row['hour baseline F1']) }}</span></td>
+          <td><span class="pill {{ 'pill-kept' if row.strong else 'pill-dropped' }}">{{ 'in the model' if row.strong else 'left out' }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ how it was built -->
+<section class="section" id="how">
+  <div class="section-head">
+    <p class="eyebrow">04 · How it was built</p>
+    <h2>From raw sensor files to this page, step by step.</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h4>Collect</h4><p>7 public datasets, 20 rooms in 6 countries, downloaded by code (Part I, 3.1).</p></li>
+    <li><span class="step-n">2</span><h4>Clean</h4><p>Common units, 5-minute grid, invalid values and frozen sensors removed, labels never invented (3.3-3.4).</p></li>
+    <li><span class="step-n">3</span><h4>Select</h4><p>Strong datasets only: {{ info.trained_on|join(', ') }}. Left out: {{ info.left_out|join(', ') }} (5.9.1).</p></li>
+    <li><span class="step-n">4</span><h4>Balance</h4><p>At most {{ "{:,}".format(info.rows_per_dataset) }} rows per building, so no building dominates (5.9.2).</p></li>
+    <li><span class="step-n">5</span><h4>Test fairly</h4><p>Leave-one-building-out; tuned on validation days, test days used once (5.9.3).</p></li>
+    <li><span class="step-n">6</span><h4>Choose</h4><p>Best mean validation F1, then the most interpretable: {{ info.algorithm }} (5.9.4).</p></li>
+    <li><span class="step-n">7</span><h4>Save &amp; serve</h4><p>Saved with joblib (6.5); this Flask page loads it and predicts in Python.</p></li>
+  </ol>
+</section>
+
+<footer class="footer">
+  <p><b>Limitations.</b> Tested on offices, lecture rooms and labs in Belgium, Singapore, Austria and Germany; homes and schools were not tested.
+    Needs all four readings, including light. Prototype, not connected to real sensors.</p>
+  <p class="muted small">Model file created {{ info.created }} · Python {{ info.versions.python }} · scikit-learn {{ info.versions['scikit-learn'] }} ·
+    pandas {{ info.versions.pandas }}</p>
+</footer>
+
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

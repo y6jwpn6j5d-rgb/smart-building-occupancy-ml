@@ -1,0 +1,25 @@
+Dataset,Original column,Standard column,Original unit / format,Transformation
+UCI,date,time,no zone,parsed; [Assumption] Belgian local time
+UCI,Temperature / Humidity / Light / CO2,temperature / humidity / light / co2,"°C, %RH, lux, ppm",renamed
+UCI,Occupancy,occupancy,0/1,renamed
+ROBOD,timestamp,time,+08:00,suffix removed; indoor sensors +8 h (3.3.2)
+ROBOD,air_temperature / indoor_relative_humidity / illuminance / indoor_co2,temperature / humidity / light / co2,"°C, %RH, lux, ppm",renamed
+ROBOD,baromatic_pressure,pressure_hpa,hPa,renamed
+ROBOD,occupant_presence / occupant_count,occupancy / occupant_count,"0/1, persons",renamed
+ROBOD,lighting_energy / plug_load_energy / chilled_water_energy,lighting / plug / cooling_energy,kWh per 5 min,renamed; EDA only
+Aalborg,timestamp,time,ISO 8601 with offset,converted to Copenhagen local time
+Aalborg,Room?:Sensor__room_temperature / Light__level__ceiling / Sensor__CO2,temperature / light / co2,"°C, lux, ppm",wide -> long; humidity not measured
+Aalborg,Room?:People__amount,"occupant_count, occupancy",persons,occupancy = 1 if count > 0; missing kept
+Aalborg,Room?:Light__on_off_signal,light_switch_on,0/1,EDA only
+Graz,Date (sensors),time,UTC,converted to Vienna local time
+Graz,Image-based-occupancy,"occupant_count, occupancy",persons,"local time -> UTC, joined on time_utc; occupancy = 1 if count > 0"
+Aalto,time,time,no zone,kept as published (time zone unknown)
+Aalto,Temperature / Relative Humidity / Room CO2 / Pressure,temperature / humidity / co2 / pressure_hpa,"°C, %RH, ppm, mbar = hPa",renamed; light not measured
+Aalto,Occupant count,"occupant_count, occupancy",persons,occupancy = 1 if count > 0
+Aalto,Supply airflow (l/s),supply_airflow,l/s,EDA only
+OU44,Date_Time (two formats),time,UTC [Doc],parsed per file; converted to Copenhagen local time
+OU44,Indoor_Temp / Indoor_RH / Indoor_Illuminance / Indoor_CO2,temperature / humidity / light / co2,"°C, %RH, lux, ppm",renamed
+OU44,Occupant_Number_Measurement,"occupant_count, occupancy",persons,occupancy = 1 if count > 0
+Munich,DAY + TIME (+ MONTH),time,"day number, no date",placeholder date (day 1 = 2000-01-01) + real clock time
+Munich,Tin / RH / Ev / CO2,temperature / humidity / light / co2,"°C, %RH, lux, ppm",renamed
+Munich,OCCUPANCY,occupancy,0/1,renamed (entered by the occupants)

@@ -1,0 +1,13 @@
+dataset,is_weekend,slots,occupied_pct,days,plotted
+Aalborg,0,215503,17.0,162,yes
+Aalborg,1,86440,1.0,61,yes
+Aalto,0,2771,53.8,50,yes
+Aalto,1,19,63.2,1,no (too few slots)
+Graz,0,27384,32.7,72,yes
+Graz,1,10932,0.9,28,yes
+Munich,0,28800,31.1,81,yes
+OU44,0,37449,52.8,70,yes
+OU44,1,567,22.8,9,yes
+ROBOD,0,47520,46.3,47,yes
+UCI,0,2961,32.2,13,yes
+UCI,1,1152,0.0,4,yes

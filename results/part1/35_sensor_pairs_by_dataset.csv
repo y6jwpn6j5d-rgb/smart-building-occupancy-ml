@@ -1,0 +1,8 @@
+,light_log vs co2,temperature vs co2,temperature vs light_log,humidity vs humidity_ratio
+UCI,0.4,0.45,0.67,0.93
+ROBOD,0.14,0.11,-0.04,0.87
+Aalborg,0.17,-0.17,0.35,
+Graz,0.57,0.07,0.23,0.98
+Aalto,,0.15,,0.99
+OU44,0.37,-0.14,0.2,0.94
+Munich,0.25,0.24,0.23,0.88
